@@ -32,6 +32,6 @@ public class LarielPokeBagRefillPacket extends LarielPacketBase {
 
     @Override
     protected void handlePacket(IPayloadContext context) {
-        LarielPokeBagHelper.refillFirstPokeBag((ServerPlayer) context.player());
+        LarielPokeBagHelper.refillOpenPokeBag((ServerPlayer) context.player());
     }
 }
