@@ -1,8 +1,10 @@
 package de.lariel.qualityoflife.capture;
 
+import com.pixelmonmod.pixelmon.api.events.PixelmonFaintEvent;
 import com.pixelmonmod.pixelmon.api.events.battles.AttackEvent;
 import com.pixelmonmod.pixelmon.api.events.battles.BattleEndEvent;
 import com.pixelmonmod.pixelmon.api.events.battles.BattleStartedEvent;
+import com.pixelmonmod.pixelmon.battles.BattleRegistry;
 import com.pixelmonmod.pixelmon.battles.controller.BattleController;
 import com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant;
 import de.lariel.qualityoflife.LarielsQoL;
@@ -28,11 +30,7 @@ public final class LarielIWantService {
 
     @SubscribeEvent
     public void onBattleStarted(BattleStartedEvent.Post event) {
-        var state = new BattleState(
-                event.getBattleController(),
-                event.getTeamOne(),
-                event.getTeamTwo()
-        );
+        var state = new BattleState(event.getBattleController());
         battles.put(event.getBattleController(), state);
 
         sendState(state);
@@ -40,10 +38,7 @@ public final class LarielIWantService {
 
     @SubscribeEvent
     public void onBattleEnded(BattleEndEvent event) {
-        var state = battles.remove(event.getBattleController());
-        if (state == null) {
-            return;
-        }
+        battles.remove(event.getBattleController());
 
         for (var player : event.getPlayers()) {
             if (player instanceof ServerPlayer serverPlayer) {
@@ -60,22 +55,36 @@ public final class LarielIWantService {
             return;
         }
 
-        event.damage = Math.max(0.0D, event.target.getHealth() - 1.0D);
+        var maxDamage = event.target.getHealth() - 1.0D;
+        event.damage = maxDamage <= 0.0D ? 0.0D : Math.min(event.damage, maxDamage);
     }
 
-    public void toggle(ServerPlayer player, UUID targetUuid) {
-        var state = findState(player);
-
-        if (state == null) {
-            logger.warn(
-                    "I want it: No battle state found for {}",
-                    player.getUUID()
-            );
+    @SubscribeEvent
+    public void onProtectedPokemonFaint(PixelmonFaintEvent.Pre event) {
+        var pokemon = event.getPokemon();
+        if (!isProtected(pokemon.getUUID())) {
             return;
         }
 
-        if (!state.wildTargets.contains(targetUuid)) {
-            state.refreshWildTargets();
+        pokemon.setHealth(1);
+        event.setCanceled(true);
+    }
+
+    public void synchronize(ServerPlayer player) {
+        var state = findOrCreateState(player);
+        LarielNetwork.sendToClient(
+                player,
+                state == null
+                        ? LarielIWantStatusPacket.empty()
+                        : new LarielIWantStatusPacket(state.wildTargets, state.protectedPokemon)
+        );
+    }
+
+    public void toggle(ServerPlayer player, UUID targetUuid) {
+        var state = findOrCreateState(player);
+
+        if (state == null) {
+            return;
         }
 
         if (!state.wildTargets.contains(targetUuid)) {
@@ -99,13 +108,24 @@ public final class LarielIWantService {
         sendState(state);
     }
 
-    private BattleState findState(ServerPlayer player) {
+    private BattleState findOrCreateState(ServerPlayer player) {
+        var battleController = BattleRegistry.getBattle(player);
+        if (battleController == null) {
+            return null;
+        }
+
+        var state = battles.computeIfAbsent(battleController, BattleState::new);
+        state.refreshWildTargets();
+        return state.players.contains(player) ? state : null;
+    }
+
+    private boolean isProtected(UUID pokemonUuid) {
         for (var state : battles.values()) {
-            if (state.players.contains(player)) {
-                return state;
+            if (pokemonUuid.equals(state.protectedPokemon)) {
+                return true;
             }
         }
-        return null;
+        return false;
     }
 
     private void sendState(BattleState state) {
@@ -123,12 +143,9 @@ public final class LarielIWantService {
         private final BattleController battleController;
         private UUID protectedPokemon;
 
-        private BattleState(BattleController battleController, BattleParticipant[] teamOne, BattleParticipant[] teamTwo) {
+        private BattleState(BattleController battleController) {
             this.battleController = battleController;
-            for (var participant : teamOne) {
-                addPlayer(participant);
-            }
-            for (var participant : teamTwo) {
+            for (var participant : battleController.getParticipants(p -> true)) {
                 addPlayer(participant);
             }
 
@@ -136,16 +153,28 @@ public final class LarielIWantService {
         }
 
         private void refreshWildTargets() {
+            wildTargets.clear();
+            var hasTrainer = !battleController.getParticipants(BattleParticipant::isTrainer).isEmpty();
+            if (hasTrainer) {
+                protectedPokemon = null;
+                return;
+            }
+
             for (var participant : battleController.getParticipants(p -> true)) {
                 if (participant.isPlayer()) {
                     continue;
                 }
 
                 for (var pokemon : participant.controlledPokemon) {
-                    if (pokemon.isWildPokemon() && !wildTargets.contains(pokemon.getPokemonUUID())) {
+                    if (pokemon.isWildPokemon() && !pokemon.isBoss()
+                            && !wildTargets.contains(pokemon.getPokemonUUID())) {
                         wildTargets.add(pokemon.getPokemonUUID());
                     }
                 }
+            }
+
+            if (protectedPokemon != null && !wildTargets.contains(protectedPokemon)) {
+                protectedPokemon = null;
             }
         }
 

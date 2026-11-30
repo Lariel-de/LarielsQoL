@@ -27,6 +27,7 @@ public class LarielNetwork {
         registerToServer(registrar, LarielPokeBallChangerApplyPacket.TYPE, LarielPokeBallChangerApplyPacket.CODEC);
         registerToServer(registrar, LarielShopTransactionPacket.TYPE, LarielShopTransactionPacket.CODEC);
         registerToServer(registrar, LarielIWantPacket.TYPE, LarielIWantPacket.CODEC);
+        registerToServer(registrar, LarielIWantSyncRequestPacket.TYPE, LarielIWantSyncRequestPacket.CODEC);
 
         // Server → Client
         registerToClient(registrar, LarielMintTraderStatusPacket.TYPE, LarielMintTraderStatusPacket.CODEC);

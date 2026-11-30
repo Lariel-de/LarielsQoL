@@ -36,9 +36,9 @@ Never miss a rare encounter again! The mod tracks special spawns and sends an in
 
 ### 🛡️ "I Want It!" Protection
 
-* **In-Battle Safeguard:** Click the "I Want It" button in battle to protect a target wild Pokémon.
-* **Damage Lock:** Protected Pokémon cannot drop below 1 HP from direct attack damage!
-* **⚠️ Warning:** Be careful! Weather conditions, status ailments (Burn, Poison, etc.), and recoil effects can still faint the protected target.
+* **Catchable Targets Only:** The "I Want It" button appears only for catchable wild Pokémon, not for bosses or trainer battles.
+* **Damage Lock:** Protected Pokémon cannot drop below 1 HP, including damage from attacks, status ailments, recoil, and abilities.
+* **Battle Sync:** The button state is re-synchronized during battle to recover from delayed battle-start initialization.
 
 ### 🎒 Pokébag Hotkey
 

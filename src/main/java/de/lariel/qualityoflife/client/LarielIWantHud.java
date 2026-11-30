@@ -3,10 +3,12 @@ package de.lariel.qualityoflife.client;
 import com.pixelmonmod.pixelmon.client.gui.battles.BattleScreen;
 import de.lariel.qualityoflife.LarielsQoL;
 import de.lariel.qualityoflife.network.packet.LarielIWantPacket;
+import de.lariel.qualityoflife.network.packet.LarielIWantSyncRequestPacket;
 import de.lariel.qualityoflife.network.server.LarielNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,6 +26,8 @@ public final class LarielIWantHud {
     private static final int BUTTON_HEIGHT = 12;
     private static final Set<UUID> WILD_TARGETS = new HashSet<>();
     private static UUID protectedPokemon;
+    private static boolean inBattleScreen;
+    private static int lastSyncRequestTick = Integer.MIN_VALUE;
 
     private LarielIWantHud() {
     }
@@ -32,6 +36,30 @@ public final class LarielIWantHud {
         WILD_TARGETS.clear();
         WILD_TARGETS.addAll(wildTargets);
         protectedPokemon = selectedPokemon;
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        var minecraft = Minecraft.getInstance();
+        if (!(minecraft.screen instanceof BattleScreen) || minecraft.player == null) {
+            if (inBattleScreen) {
+                update(List.of(), null);
+            }
+            inBattleScreen = false;
+            lastSyncRequestTick = Integer.MIN_VALUE;
+            return;
+        }
+
+        if (!inBattleScreen) {
+            lastSyncRequestTick = Integer.MIN_VALUE;
+        }
+        inBattleScreen = true;
+
+        if (lastSyncRequestTick == Integer.MIN_VALUE
+                || minecraft.player.tickCount - lastSyncRequestTick >= 40) {
+            LarielNetwork.sendToServer(new LarielIWantSyncRequestPacket(true));
+            lastSyncRequestTick = minecraft.player.tickCount;
+        }
     }
 
     @SubscribeEvent
