@@ -24,12 +24,15 @@ public class LarielNetwork {
         registerToServer(registrar, LarielOpenPokeBagPacket.TYPE, LarielOpenPokeBagPacket.CODEC);
         registerToServer(registrar, LarielMintTraderPacket.TYPE, LarielMintTraderPacket.CODEC);
         registerToServer(registrar, LarielBetterBreedingApplyPacket.TYPE, LarielBetterBreedingApplyPacket.CODEC);
+        registerToServer(registrar, LarielPokeBallChangerApplyPacket.TYPE, LarielPokeBallChangerApplyPacket.CODEC);
         registerToServer(registrar, LarielShopTransactionPacket.TYPE, LarielShopTransactionPacket.CODEC);
         registerToServer(registrar, LarielIWantPacket.TYPE, LarielIWantPacket.CODEC);
 
         // Server → Client
         registerToClient(registrar, LarielMintTraderStatusPacket.TYPE, LarielMintTraderStatusPacket.CODEC);
         registerToClient(registrar, LarielBetterBreedingOpenScreenPacket.TYPE, LarielBetterBreedingOpenScreenPacket.CODEC);
+        registerToClient(registrar, LarielPokeBallChangerOpenScreenPacket.TYPE, LarielPokeBallChangerOpenScreenPacket.CODEC);
+        registerToClient(registrar, LarielPokeBallChangerStatusPacket.TYPE, LarielPokeBallChangerStatusPacket.CODEC);
         registerToClient(registrar, LarielBetterBreedingStatusPacket.TYPE, LarielBetterBreedingStatusPacket.CODEC);
         registerToClient(registrar, LarielShopkeeperOpenScreenPacket.TYPE, LarielShopkeeperOpenScreenPacket.CODEC);
         registerToClient(registrar, LarielShopPurchaseSyncPacket.TYPE, LarielShopPurchaseSyncPacket.CODEC);

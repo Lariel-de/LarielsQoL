@@ -34,6 +34,18 @@
   "betterbreeding.larielsqualityoflife.apply": "Apply",
   "betterbreeding.larielsqualityoflife.applied": "Applied",
 
+  "pokeballchanger.larielsqualityoflife.title": "Poké Ball Changer",
+  "pokeballchanger.larielsqualityoflife.pokemon": "Pokémon",
+  "pokeballchanger.larielsqualityoflife.pokeball": "New Poké Ball",
+  "pokeballchanger.larielsqualityoflife.currentball": "Current ball: %s",
+  "pokeballchanger.larielsqualityoflife.nopokemon": "No Pokémon in your team.",
+  "pokeballchanger.larielsqualityoflife.noballs": "No Poké Balls available.",
+  "pokeballchanger.larielsqualityoflife.apply": "Change",
+  "pokeballchanger.larielsqualityoflife.pokemonunavailable": "That Pokémon is no longer in your team.",
+  "pokeballchanger.larielsqualityoflife.ballunavailable": "You no longer have that Poké Ball.",
+  "pokeballchanger.larielsqualityoflife.sameball": "That Pokémon already uses this ball.",
+  "pokeballchanger.larielsqualityoflife.applied": "Poké Ball changed.",
+
   "minttrader.larielsqualityoflife.title": "Mint Trader",
   "minttrader.larielsqualityoflife.trade": "Trade",
   "minttrader.larielsqualityoflife.ninemintsrequired": "You need 9 mints!",

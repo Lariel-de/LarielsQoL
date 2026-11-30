@@ -34,6 +34,18 @@
   "betterbreeding.larielsqualityoflife.apply": "Übernehmen",
   "betterbreeding.larielsqualityoflife.applied": "Angewendet",
 
+  "pokeballchanger.larielsqualityoflife.title": "Pokéball-Wechsler",
+  "pokeballchanger.larielsqualityoflife.pokemon": "Pokémon",
+  "pokeballchanger.larielsqualityoflife.pokeball": "Neuer Pokéball",
+  "pokeballchanger.larielsqualityoflife.currentball": "Aktueller Ball: %s",
+  "pokeballchanger.larielsqualityoflife.nopokemon": "Keine Pokémon im Team.",
+  "pokeballchanger.larielsqualityoflife.noballs": "Keine Pokébälle verfügbar.",
+  "pokeballchanger.larielsqualityoflife.apply": "Wechseln",
+  "pokeballchanger.larielsqualityoflife.pokemonunavailable": "Dieses Pokémon ist nicht mehr in deinem Team.",
+  "pokeballchanger.larielsqualityoflife.ballunavailable": "Du hast diesen Pokéball nicht mehr.",
+  "pokeballchanger.larielsqualityoflife.sameball": "Dieses Pokémon verwendet diesen Ball bereits.",
+  "pokeballchanger.larielsqualityoflife.applied": "Pokéball geändert.",
+
   "minttrader.larielsqualityoflife.title": "Minz Tauscher",
   "minttrader.larielsqualityoflife.trade": "Tauschen",
   "minttrader.larielsqualityoflife.ninemintsrequired": "Du brauchst 9 Minzen!",

@@ -11,6 +11,7 @@ import com.pixelmonmod.pixelmon.init.registry.PixelmonRegistry;
 import de.lariel.qualityoflife.LarielsQoL;
 import de.lariel.qualityoflife.menu.MintTraderMenuProvider;
 import de.lariel.qualityoflife.network.packet.LarielBetterBreedingOpenScreenPacket;
+import de.lariel.qualityoflife.network.packet.LarielPokeBallChangerOpenScreenPacket;
 import de.lariel.qualityoflife.network.packet.LarielShopkeeperOpenScreenPacket;
 import de.lariel.qualityoflife.network.packet.LarielShopPurchaseSyncPacket;
 import de.lariel.qualityoflife.network.server.LarielNetwork;
@@ -29,6 +30,11 @@ public final class LarielInteractionResults {
     public static final InteractionResultType<OpenBetterBreedingInteractionResult> OPEN_BETTER_BREEDING =
             InteractionResultType.of(OpenBetterBreedingInteractionResult.CODEC,
                     OpenBetterBreedingInteractionResult::new);
+    public static final ResourceLocation OPEN_POKE_BALL_CHANGER_ID =
+            ResourceLocation.fromNamespaceAndPath(LarielsQoL.MOD_ID, "open_poke_ball_changer");
+    public static final InteractionResultType<OpenPokeBallChangerInteractionResult> OPEN_POKE_BALL_CHANGER =
+            InteractionResultType.of(OpenPokeBallChangerInteractionResult.CODEC,
+                    OpenPokeBallChangerInteractionResult::new);
     public static final InteractionResultType<OpenMintTraderInteractionResult> OPEN_MINT_TRADER =
             InteractionResultType.of(OpenMintTraderInteractionResult.CODEC,
                     OpenMintTraderInteractionResult::new);
@@ -43,6 +49,7 @@ public final class LarielInteractionResults {
         event.register(PixelmonRegistry.INTERACTION_RESULT_TYPE_REGISTRY,
                 helper -> {
                     helper.register(OPEN_BETTER_BREEDING_ID, OPEN_BETTER_BREEDING);
+                    helper.register(OPEN_POKE_BALL_CHANGER_ID, OPEN_POKE_BALL_CHANGER);
                     helper.register(ResourceLocation.fromNamespaceAndPath(
                             LarielsQoL.MOD_ID, "open_mint_trader"), OPEN_MINT_TRADER);
                     helper.register(ResourceLocation.fromNamespaceAndPath(
@@ -74,6 +81,28 @@ public final class LarielInteractionResults {
                     .ifPresent(player -> LarielNetwork.sendToClient(
                             player,
                             new LarielBetterBreedingOpenScreenPacket(true)));
+        }
+    }
+
+    public static final class OpenPokeBallChangerInteractionResult implements InteractionResult {
+        public static final MapCodec<OpenPokeBallChangerInteractionResult> CODEC =
+                MapCodec.unit(OpenPokeBallChangerInteractionResult::new);
+
+        @Override
+        public MapCodec<OpenPokeBallChangerInteractionResult> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public InteractionResultType<?> type() {
+            return OPEN_POKE_BALL_CHANGER;
+        }
+
+        @Override
+        public void handle(StoredContext context) {
+            context.getContext(ContextKeys.PLAYER)
+                    .ifPresent(player -> LarielNetwork.sendToClient(
+                            player, new LarielPokeBallChangerOpenScreenPacket(true)));
         }
     }
 
