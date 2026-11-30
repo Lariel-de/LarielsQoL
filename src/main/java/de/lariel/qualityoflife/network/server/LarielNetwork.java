@@ -23,6 +23,7 @@ public class LarielNetwork {
         // Client → Server
         registerToServer(registrar, LarielOpenPokeBagPacket.TYPE, LarielOpenPokeBagPacket.CODEC);
         registerToServer(registrar, LarielPokeBagRefillPacket.TYPE, LarielPokeBagRefillPacket.CODEC);
+        registerToServer(registrar, LarielContainerInventoryPacket.TYPE, LarielContainerInventoryPacket.CODEC);
         registerToServer(registrar, LarielMintTraderPacket.TYPE, LarielMintTraderPacket.CODEC);
         registerToServer(registrar, LarielBetterBreedingApplyPacket.TYPE, LarielBetterBreedingApplyPacket.CODEC);
         registerToServer(registrar, LarielPokeBallChangerApplyPacket.TYPE, LarielPokeBallChangerApplyPacket.CODEC);

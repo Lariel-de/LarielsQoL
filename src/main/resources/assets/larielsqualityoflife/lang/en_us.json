@@ -26,6 +26,8 @@
   "key.larielsqualityoflife.open_poke_bag": "Open Poké Bag",
   "key.larielsqualityoflife.no_poke_bag_found": "§cNo Poké Bag found in inventory.",
   "inventory.larielsqualityoflife.refill_poke_bag": "Refill",
+  "inventory.larielsqualityoflife.refill_container": "Restock",
+  "inventory.larielsqualityoflife.take_all_from_container": "Take all",
 
   "betterbreeding.larielsqualityoflife.title": "Better Breeding",
   "betterbreeding.larielsqualityoflife.selectegg": "Select an egg",
